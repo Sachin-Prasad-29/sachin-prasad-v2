@@ -11,7 +11,18 @@
     --text-primary: #e4e8f0;
     --text-muted: #8892b0;
     --accent: #00d4ff;
-    --gradient: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+    --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    --grid-color: rgba(0, 255, 136, 0.05);
+}
+
+.light-theme {
+    --primary: #00b050;
+    --bg-dark: #f4f6f8;
+    --bg-card: #ffffff;
+    --text-primary: #1a202c;
+    --text-muted: #4a5568;
+    --accent: #0077ff;
+    --grid-color: rgba(0, 176, 80, 0.08);
 }
 
 body {
@@ -30,8 +41,8 @@ body {
     width: 100%;
     height: 100%;
     background-image:
-        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
     background-size: 50px 50px;
     z-index: 0;
     animation: gridMove 20s linear infinite;
@@ -108,6 +119,28 @@ nav {
 
 .nav-links a:hover::after {
     width: 100%;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1.2rem;
+    margin-left: 1rem;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: rotate(15deg);
 }
 
 /* Hero Section */
@@ -332,6 +365,65 @@ section {
     left: 0;
     color: var(--primary);
     font-size: 1.2rem;
+}
+
+/* Education Section */
+.education-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.education-card {
+    display: flex;
+    align-items: center;
+    background: rgba(19, 24, 36, 0.5);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 1.5rem 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.education-card:hover {
+    background: var(--bg-card);
+    transform: translateX(10px);
+    border-color: var(--primary);
+}
+
+.education-year {
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgba(0, 212, 255, 0.2);
+    margin-right: 2rem;
+    font-family: 'Space Mono', monospace;
+    min-width: 100px;
+}
+
+.education-content h3 {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.education-org {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s;
+}
+
+.education-org:hover {
+    color: var(--accent);
+}
+
+.education-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
 }
 
 /* Projects Grid */
@@ -636,6 +728,16 @@ footer {
     .experience-header {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .education-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+    }
+    .education-year {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
     }
 
     .modal-content {

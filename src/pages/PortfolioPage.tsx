@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import ParticleBackground from '../components/ParticleBackground'
 
 const bodyHtml = `
     <div class="bg-grid"></div>
@@ -6,12 +7,18 @@ const bodyHtml = `
     <header>
         <nav class="container">
             <div class="logo">SK</div>
-            <ul class="nav-links">
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <ul class="nav-links">
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                    <span id="theme-icon">☀️</span>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -21,7 +28,7 @@ const bodyHtml = `
             <div class="container">
                 <div class="hero-tag">👋 Hello, I'm</div>
                 <h1>Sachin Kumar <span class="gradient-text">Prasad</span></h1>
-                <p class="hero-subtitle">Software Product Developer specializing in full-stack development, with expertise in building scalable patent search engines and data-intensive applications.</p>
+                <p class="hero-subtitle">Full-Stack AI-driven Developer, delivering highly optimized and quality code rapidly to meet rigorous deadlines.</p>
                 <div class="hero-links">
                     <a href="#contact" class="btn-primary">Get in Touch</a>
                     <div class="social-links">
@@ -50,11 +57,9 @@ const bodyHtml = `
                             <div class="experience-date">Nov 2022 – Present</div>
                         </div>
                         <ul>
-                            <li><strong>Patent Search Engine:</strong> Led development using Vue.js, Node.js, Elasticsearch, MongoDB, and PostgreSQL with optimized APIs and query performance.</li>
-                            <li>Managed Elasticsearch index of 156 million documents (21 TB) with complex queries and aggregations.</li>
-                            <li>Successfully migrated the application from Vue 2 to Vue 3, improving performance and leveraging Composition API for better code organization.</li>
-                            <li><strong>YouTube Caption Search Module:</strong> Built a caption search module using Vue.js and Nest.js with Elasticsearch integration for efficient caption extraction and search functionality.</li>
-                            <li><strong>Patent Data Management Tool:</strong> Developed a Go-lang based tool using Go Fiber to export patent data from Elasticsearch to Excel and retrieve XML data from Postgres with GCP integration.</li>
+                            <li><strong>Patent Search Engine:</strong> Optimized APIs and search queries across 156M+ records (21 TB) using Elasticsearch, Vue, and Node.js.</li>
+                            <li><strong>Caption Search & Data Tools:</strong> Developed Go-based pipelines for safe cloud exports and created a scalable YouTube caption search module over Elasticsearch.</li>
+                            <li>Successfully migrated core applications to Vue 3 for enhanced performance and code maintainability.</li>
                         </ul>
                     </div>
 
@@ -67,10 +72,9 @@ const bodyHtml = `
                             <div class="experience-date">Feb 2025 – March 2025</div>
                         </div>
                         <ul>
-                            <li>Handled Node.js backend server maintenance and feature development for the sports application platform.</li>
-                            <li>Implemented user retention features including soft and hard delete functionality with a 30-day grace period for account recovery.</li>
-                            <li>Created a user broadcast message service to notify users about their scores and statistics through in-app push notifications.</li>
-                            <li>Developed a login reward feature for new users to increase user engagement and app retention rates.</li>
+                            <li>Managed Node.js backend infrastructure and spearheaded user retention feature development.</li>
+                            <li>Created scalable broadcast microservices for real-time statistical push notifications.</li>
+                            <li>Implemented secure soft/hard account deletion and account recovery systems.</li>
                         </ul>
                     </div>
 
@@ -83,10 +87,48 @@ const bodyHtml = `
                             <div class="experience-date">Oct 2021 – Nov 2022</div>
                         </div>
                         <ul>
-                            <li>Designed and implemented the application interface utilizing React.js, ensuring an intuitive and engaging user experience for a client-facing application.</li>
-                            <li>Engineered RESTful APIs using Node.js, streamlining and automating reimbursement processes for client users, optimizing efficiency and user satisfaction.</li>
-                            <li>Demonstrated exceptional responsiveness and efficiency in handling new work requests at the Help Desk, consistently meeting defined response times. Maintained a customer satisfaction rating consistently above 90 percent.</li>
+                            <li>Designed and implemented responsive client-facing interfaces with React.js.</li>
+                            <li>Engineered REST APIs using Node.js, streamlining client reimbursement processes.</li>
+                            <li>Maintained 90%+ customer satisfaction rating through rapid issue resolution at the Help Desk.</li>
                         </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">// ACADEMICS</div>
+                    <h2 class="section-title">Education</h2>
+                </div>
+                <div class="education-grid">
+                    <div class="education-card fade-in">
+                        <div class="education-year">2021</div>
+                        <div class="education-content">
+                            <h3>Bachelor of Technology in Computer Science</h3>
+                            <a href="https://jntuh.ac.in/" target="_blank" class="education-org">Jawaharlal Nehru Technological University, Hyderabad</a>
+                            <div class="education-period">August 2017 - September 2021</div>
+                        </div>
+                    </div>
+
+                    <div class="education-card fade-in">
+                        <div class="education-year">2017</div>
+                        <div class="education-content">
+                            <h3>12th Standard - PCM</h3>
+                            <a href="https://stvincentpallottikorba.com/" target="_blank" class="education-org">St. Vincent Pallotti School, Korba</a>
+                            <div class="education-period">April 2016 - April 2017</div>
+                        </div>
+                    </div>
+
+                    <div class="education-card fade-in">
+                        <div class="education-year">2015</div>
+                        <div class="education-content">
+                            <h3>10th Standard</h3>
+                            <a href="https://stvincentpallottikorba.com/" target="_blank" class="education-org">St. Vincent Pallotti School, Korba</a>
+                            <div class="education-period">April 2014 - April 2015</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -452,6 +494,25 @@ export default function PortfolioPage() {
   useEffect(() => {
     let cancelled = false
 
+    const initTheme = () => {
+      const savedTheme = localStorage.getItem('sachin-portfolio-theme')
+      const isLight = savedTheme === 'light'
+      if (isLight) {
+        document.body.classList.add('light-theme')
+        const icon = document.getElementById('theme-icon')
+        if (icon) icon.innerText = '🌙'
+      }
+    }
+    initTheme()
+
+    const toggleTheme = () => {
+      const isLight = document.body.classList.toggle('light-theme')
+      localStorage.setItem('sachin-portfolio-theme', isLight ? 'light' : 'dark')
+      const icon = document.getElementById('theme-icon')
+      if (icon) icon.innerText = isLight ? '🌙' : '☀️'
+    }
+    ;(window as any).toggleTheme = toggleTheme
+
     const onAnchorClick = function (this: HTMLAnchorElement, e: MouseEvent) {
       e.preventDefault()
       const target = document.querySelector(this.getAttribute('href') || '')
@@ -480,7 +541,7 @@ export default function PortfolioPage() {
     }, observerOptions)
 
     document
-      .querySelectorAll<HTMLElement>('.experience-card, .project-card, .skill-category')
+      .querySelectorAll<HTMLElement>('.experience-card, .education-card, .project-card, .skill-category')
       .forEach((el) => observer.observe(el))
 
     const openContactModal = (e?: any) => {
@@ -587,6 +648,11 @@ export default function PortfolioPage() {
     }
   }, [])
 
-  return <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+  return (
+    <>
+      <ParticleBackground />
+      <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+    </>
+  )
 }
 
