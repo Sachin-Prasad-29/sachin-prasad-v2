@@ -20,6 +20,7 @@ export const LINKEDIN = 'https://www.linkedin.com/in/sachin-prasad-11091516a/'
 export const GITHUB = 'https://github.com/Sachin-Prasad-29'
 
 export const NAV = [
+  ['approach', 'Approach'],
   ['experience', 'Experience'],
   ['work', 'Highlights'],
   ['projects', 'Projects'],
@@ -27,6 +28,46 @@ export const NAV = [
   ['education', 'Education'],
   ['contact', 'Contact'],
 ] as const
+
+export const ROTATING_WORDS = ['reliable', 'scalable', 'maintainable', 'observable', 'fault-tolerant', 'fast']
+
+export const PILLARS: {
+  id: 'reliable' | 'scalable' | 'maintainable'
+  title: string
+  tagline: string
+  points: string[]
+}[] = [
+  {
+    id: 'reliable',
+    title: 'Reliable',
+    tagline: 'It should keep working when parts of it break.',
+    points: [
+      'Design for failure: retries, fallbacks, health checks, failover',
+      'Observe before guessing: Grafana, ELK and profiling',
+      'Fixed an export-service memory leak, cutting its cost by 60%',
+    ],
+  },
+  {
+    id: 'scalable',
+    title: 'Scalable',
+    tagline: 'Ten times the traffic should not mean ten times the pain.',
+    points: [
+      'Search over 156M+ records (21 TB) with Elasticsearch',
+      'MongoDB to Elasticsearch migration cut response time by 70%',
+      'Redis caching and queues (SQS, Lambda) to absorb load',
+    ],
+  },
+  {
+    id: 'maintainable',
+    title: 'Maintainable',
+    tagline: 'The next engineer should be able to change it safely.',
+    points: [
+      'Typed, tested code: TypeScript, Jest, Vitest, SonarQube',
+      'Migrated core apps to Vue 3 and set up parallel CI/CD builds',
+      'Mentor 4 junior developers through reviews and pairing',
+    ],
+  },
+]
 
 export const STATS = [
   { value: '5+', label: 'years building production software' },
@@ -70,24 +111,27 @@ export const EXPERIENCE = [
   },
 ]
 
-export const HIGHLIGHTS: { icon: IconType; title: string; text: string; tags: string[] }[] = [
+export const HIGHLIGHTS: { icon: IconType; title: string; text: string; tags: string[]; metric: [string, string] }[] = [
   {
     icon: LuSearch,
     title: 'Search at 21 TB scale',
     text: 'API and query optimization over 156M+ patent records, with a MongoDB to Elasticsearch migration that cut response time by 70%.',
     tags: ['Elasticsearch', 'Node.js', 'Vue 3'],
+    metric: ['−70%', 'response time'],
   },
   {
     icon: LuBrain,
     title: 'RAG in production',
     text: 'Hybrid search and re-ranking for patent analysis and drafting, checked against a golden dataset for recall, precision and faithfulness.',
     tags: ['LangChain', 'Cohere', 'DeepEval'],
+    metric: ['3', 'RAG metrics tracked'],
   },
   {
     icon: LuWrench,
     title: 'Cost and reliability',
     text: 'Redis caching that lowered LLM cost by 20%, and a memory leak fix that lowered export service cost by 60%.',
     tags: ['Redis', 'Profiling', 'Grafana'],
+    metric: ['−60%', 'export service cost'],
   },
 ]
 

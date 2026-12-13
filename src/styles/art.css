@@ -1,0 +1,155 @@
+/* ---------- principle illustrations (pure CSS / SMIL) ---------- */
+.pillar-art {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.1rem;
+    overflow: visible;
+}
+
+.pillar-cap { fill: var(--text-muted); font: 600 8px 'Space Mono', monospace; }
+
+/* reliable: heartbeat + replicas with automatic failover */
+.ecg {
+    fill: none;
+    stroke: var(--c-mint);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 26 100;
+    filter: drop-shadow(0 0 4px var(--c-mint));
+    animation: ecg 2.4s linear infinite;
+}
+
+.ecg-ghost { fill: none; stroke: var(--c-mint); stroke-opacity: 0.16; stroke-width: 1.5; }
+
+@keyframes ecg {
+    from { stroke-dashoffset: 26; }
+    to { stroke-dashoffset: -100; }
+}
+
+.replica rect { fill: var(--bg-dark); stroke: var(--c-mint); stroke-width: 1.6; }
+.replica-bars { stroke: var(--c-mint); stroke-width: 2; stroke-linecap: round; fill: none; }
+.replica-x { stroke: var(--c-red); stroke-width: 2.2; stroke-linecap: round; opacity: 0; fill: none; }
+.failover { fill: none; stroke: var(--c-cyan); stroke-width: 1.8; stroke-dasharray: 4 4; opacity: 0; }
+
+.replica.r1 rect { animation: crashRect 6s infinite; }
+.replica.r1 .replica-bars { animation: crashBars 6s infinite; }
+.replica.r1 .replica-x { animation: crashX 6s infinite; }
+.failover { animation: failover 6s infinite; }
+.replica.r0 rect, .replica.r2 rect { animation: healthy 3s ease-in-out infinite; }
+.replica.r2 rect { animation-delay: 1.2s; }
+
+@keyframes healthy { 50% { stroke-opacity: 0.45; } }
+@keyframes crashRect {
+    0%, 52% { stroke: var(--c-mint); }
+    58%, 82% { stroke: var(--c-red); }
+    90%, 100% { stroke: var(--c-mint); }
+}
+@keyframes crashBars { 0%, 52% { opacity: 1; } 58%, 82% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes crashX { 0%, 52% { opacity: 0; } 58%, 82% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes failover {
+    0%, 56% { opacity: 0; stroke-dashoffset: 0; }
+    62% { opacity: 1; }
+    82% { opacity: 1; stroke-dashoffset: -24; }
+    90%, 100% { opacity: 0; }
+}
+
+/* scalable: load climbs, pods scale out one by one */
+.load-line { fill: none; stroke: var(--c-amber); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.load-line.ghost { stroke-opacity: 0.18; }
+.load-line:not(.ghost) {
+    stroke-dasharray: 100;
+    animation: loadDraw 5.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 4px var(--c-amber));
+}
+
+@keyframes loadDraw {
+    0% { stroke-dashoffset: 100; opacity: 1; }
+    70% { stroke-dashoffset: 0; opacity: 1; }
+    92% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.pod {
+    fill: color-mix(in srgb, var(--c-cyan) 16%, transparent);
+    stroke: var(--c-cyan);
+    stroke-width: 1.6;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: podIn 5.6s ease-in-out infinite;
+}
+
+@keyframes podIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    8%, 80% { opacity: 1; transform: scale(1); }
+    92%, 100% { opacity: 0; transform: scale(0.8); }
+}
+
+/* maintainable: branch, commit, test, merge */
+.g-main { stroke: var(--c-mint); stroke-width: 2.5; fill: none; stroke-linecap: round; opacity: 0.75; }
+.g-branch {
+    stroke: var(--c-violet);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    animation: branchDraw 6s ease-in-out infinite;
+}
+
+@keyframes branchDraw {
+    0% { stroke-dashoffset: 100; opacity: 1; }
+    45% { stroke-dashoffset: 0; opacity: 1; }
+    92% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.g-c {
+    fill: var(--bg-dark);
+    stroke: var(--c-violet);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.g-c.c1 { stroke: var(--c-mint); }
+.g-c.c2, .g-c.c3, .g-c.c4 { opacity: 0; animation: commitPop 6s ease-out infinite; }
+.g-c.c2 { animation-delay: 0.7s; }
+.g-c.c3 { animation-delay: 1.2s; }
+.g-c.c4 { animation-delay: 1.7s; }
+.g-c.merge { stroke: var(--c-mint); fill: color-mix(in srgb, var(--c-mint) 25%, var(--bg-dark)); animation: mergePulse 6s infinite; }
+
+@keyframes commitPop {
+    0% { opacity: 0; transform: scale(0); }
+    6%, 80% { opacity: 1; transform: scale(1); }
+    92%, 100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes mergePulse {
+    0%, 55% { transform: scale(1); }
+    62% { transform: scale(1.5); filter: drop-shadow(0 0 6px var(--c-mint)); }
+    72%, 100% { transform: scale(1); }
+}
+
+.g-check {
+    stroke: var(--c-mint);
+    stroke-width: 2.6;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+    animation: checkDraw 6s ease-out infinite;
+}
+
+@keyframes checkDraw {
+    0%, 58% { stroke-dashoffset: 30; opacity: 1; }
+    68%, 90% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pod, .g-c.c2, .g-c.c3, .g-c.c4 { opacity: 1; }
+    .g-branch, .load-line:not(.ghost), .g-check { stroke-dashoffset: 0; }
+    .ecg { stroke-dasharray: none; }
+}
